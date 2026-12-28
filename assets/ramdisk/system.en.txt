@@ -1,0 +1,6 @@
+PaizOS is a small 32-bit x86 desktop prototype.
+GRUB supplies an RGB framebuffer at boot.
+The desktop uses a single foreground app at a time.
+Task Manager reports cooperative kernel workers.
+Dispatch counts are not CPU percentages.
+The built-in volume is read-only and does not mount disks.

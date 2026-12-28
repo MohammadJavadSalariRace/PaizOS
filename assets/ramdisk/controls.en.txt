@@ -1,0 +1,11 @@
+F1 opens File Explorer.
+F2 opens Task Manager.
+F3 switches the interface language.
+Home returns to the desktop.
+On the desktop, Tab switches the selected app.
+In a folder, Up and Down move the selection.
+Enter or clicking a row opens the selected item.
+In a preview, Up and Down scroll by one line.
+Page Up and Page Down scroll by a page.
+Escape or Backspace returns through the folder tree.
+The toolbar and bottom dock also accept mouse clicks.

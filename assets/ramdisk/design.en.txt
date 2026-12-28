@@ -1,0 +1,5 @@
+Navy and plum keep the background quiet.
+Gold and silver make controls and type easy to read.
+Red and purple leaves bring the autumn palette forward.
+Glass surfaces blend over a cached backdrop.
+The pointer restores only its old patch on motion.

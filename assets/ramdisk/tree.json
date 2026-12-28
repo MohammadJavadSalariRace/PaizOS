@@ -1,0 +1,10 @@
+[
+  {"id":"ROOT", "name":["Built-in volume","درایو داخلی"]},
+  {"id":"GUIDES", "parent":"ROOT", "name":["Guides","راهنماها"]},
+  {"id":"NOTES", "parent":"ROOT", "name":["Notes","یادداشت‌ها"]},
+  {"id":"WELCOME", "parent":"ROOT", "name":["Welcome.txt","خوش‌آمد\u2066.txt\u2069"], "file":"welcome"},
+  {"id":"INPUT", "parent":"GUIDES", "name":["Controls.txt","کلیدها\u2066.txt\u2069"], "file":"controls"},
+  {"id":"SYSTEM", "parent":"GUIDES", "name":["System.txt","سامانه\u2066.txt\u2069"], "file":"system"},
+  {"id":"DESIGN", "parent":"NOTES", "name":["Design.txt","طراحی\u2066.txt\u2069"], "file":"design"},
+  {"id":"ARCHIVE", "parent":"NOTES", "name":["Archive","بایگانی"]}
+]

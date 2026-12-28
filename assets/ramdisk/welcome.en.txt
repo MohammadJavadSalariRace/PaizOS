@@ -1,0 +1,5 @@
+Welcome to PaizOS.
+This volume is built into the kernel image.
+Open Guides for controls and system notes.
+Open Notes for a short desktop design note.
+Use F3 to switch between English and Persian.
