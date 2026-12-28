@@ -1,69 +1,88 @@
-# PaizOS
-# 🍂 PaizOS (سیستم‌عامل پاییز)
+# PaizOS 0.5 — Autumn Desktop
 
-[![Version](https://img.shields.io/badge/Version-4.0%20Cyber--Autumn-orange.svg)](https://github.com/MohammadJavad/PaizOS)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Arch](https://img.shields.io/badge/Architecture-x86--32%20Bare--Metal-green.svg)]()
+[فارسی](README.fa.md) · [Changelog / تغییرات](CHANGELOG.md) · [Verification / آزمون](docs/VERIFICATION.md)
 
-**PaizOS (پاییز)** یک هسته سیستم‌عامل سبک، امن، فوق‌العاده سریع و متن‌باز است که از صفر به زبان C و Assembly برای معماری x86 توسعه داده شده است. این پروژه با الهام از اصالت ایرانی و فصل پاییز، به عنوان یک پروژه پیشرفته متن‌باز و مدرن طراحی شده است.
+PaizOS is a small, freestanding 32-bit x86 desktop prototype. The bootable BIOS ISO opens an autumn-colored desktop with exactly two apps: **File Explorer** and **Task Manager**. Press **F3** or click the language control to switch the entire interface between English (LTR) and Persian (RTL).
 
----
+- **File Explorer:** follow the folder path, open folders, see item counts and actual UTF-8 byte sizes, and page through localized plain-text previews. The built-in volume is intentionally read-only; it does not mount host disks or USB drives.
+- **Task Manager:** displays the real enabled/inactive state and cumulative dispatch counts of four cooperative kernel workers, along with timer-based uptime and the bootloader’s upper-memory report when available. It does not show CPU percentages or manage independent processes.
+- **Desktop:** translucent rounded panels, cached autumn wallpaper, keyboard and PS/2 mouse support. Only one app is in the foreground at a time; switching away keeps the explorer’s position during this boot.
 
-## 🚀 ویژگی‌های کلیدی (Key Features)
+## Boot the supplied ISO in QEMU
 
-- 🛡️ **دژ امنیتی هسته (PaizOS Shield):** محافظت در برابر حملات Buffer Overflow با Stack Canary و ایزوله‌سازی صفحات حافظه هسته (KPTI Guard).
-- ⚡ **تخصیص‌دهنده حافظه Slab Allocator:** مدیریت حافظه فوق‌سریع بدون اوورهدر جهت جلوگیری از تکه‌تکه شدن (Fragmentation) RAM.
-- 🧠 **مدیریت حافظه مجازی (Paging):** صفحه‌بندی ۴ کیلوبایتی حافظه جهت ایجاد محیط امن و ایزوله برای پروسه‌ها.
-- ⚡ **زمان‌بندی و چندوظیفه‌ای (Task Scheduler):** پشتیبانی از چندپروسه‌ای و تعویض بافتار (Context Switching) با الگوریتم Round-Robin.
-- 🎨 **موتور گرافیکی ۳۲ بیتی VBE:** پشتیبانی از حالت گرافیکی رزولوشن ۱۰۲۴x۷۶۸ با قابلیت رندر افکت‌های شیشه‌ای (Glassmorphism).
-- 📁 **سیستم فایل مجازی (VFS):** ساختار Ramdisk داخلی برای مدیریت، ساخت و خواندن فایل‌ها.
-- 🤖 **هوک اختصاصی هوش مصنوعی:** ثبت وقفه اختصاصی `int 0x81` برای پردازش‌های سنگین و ارتباط با مدل‌های هوش مصنوعی.
-- 🔄 **بازیابی خودکار از خطاهای بحرانی:** بازیابی و Snapshot هسته در کمتر از ۵ میلی‌ثانیه بدون ریستارت کامل سیستم.
+From the extracted `PaizOS/` directory, with QEMU installed:
 
----
+```sh
+qemu-system-i386 -machine pc,accel=tcg -m 64M -vga std -boot d \
+  -cdrom artifacts/paizos.iso -serial stdio
+```
 
-## 📜 تاریخچه نسخه ها (Changelog)
+Attach `artifacts/paizos.iso` as a virtual CD. The file `artifacts/paizos.bin` is the freestanding Multiboot2 **ELF**, not a raw disk image; do not attach it as a disk or use `qemu -kernel` for the supported graphics boot path. Do not write either file over a disk.
 
-### 🍂 نسخه ۴.۰ - Cyber-Autumn Edition (آخرین نسخه)
-- پیاده‌سازی سیستم امنیتی **Stack Canary Guard** و **KPTI**.
-- پیاده‌سازی تخصیص‌دهنده حافظه پرسرعت **Slab Allocator**.
-- ارتقای درایور تصویر به **VBE 32-bit Glass Graphics Engine**.
-- اضافه شدن هوک اختصاصی `int 0x81` برای پردازش‌های سنگین و AI.
-- افزودن مکانیزم بازیابی خودکار از Kernel Panic.
+## Build from source on x86-64 Ubuntu 22.04
 
-### 🍃 نسخه ۳.۰ - Ultimate Kernel Edition
-- پیاده‌سازی حافظه مجازی و **Paging** با صفحات ۴ کیلوبایتی.
-- افزودن زمان‌بند پروسه‌ها (**Task Scheduler**) و چندوظیفه‌ای.
-- پیاده‌سازی سیستم فایل مجازی (**VFS**) و **Ramdisk**.
-- افزودن رابط فراخوان‌های سیستمی (**Syscalls**) با وقفه `int 0x80`.
-- توسعه پوسته تعاملی PaizOS Shell v3.0 با دستورات `ls`, `ps`, `sysinfo`.
+This is the toolchain route used for the supplied artifacts. Install the i386 **Rust target** libraries; the host compiler runs on amd64. No Cargo registry dependencies are required. The checked-in text assets allow a stock build without Pillow or network access once the tools are installed.
 
-### 🌿 نسخه ۲.۰ - Interactive Edition
-- راه اندازی جدول توصیف‌گر سراسری (**GDT**) و جدول وقفه‌ها (**IDT**).
-- پیاده‌سازی درایور کیبورد **PS/2** و دریافت ورودی‌های کاربر.
-- پیاده‌سازی درایور تایمر سیستم (**PIT**) و ساعت واقعی (**RTC**).
-- ایجاد سیستم تخصیص حافظه هیپ اولیه (`kmalloc`).
-- ساخت اولین پوسته تعاملی (Shell) خط فرمان.
+```sh
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends \
+  build-essential nasm rustc cargo libstd-rust-dev:i386 \
+  grub-pc-bin xorriso qemu-system-x86
+make -j2 iso           # build/paizos.iso and build/paizos.bin
+make verify            # confirms Multiboot2, ELF32, and no undefined symbols
+make run               # boot the new ISO in a QEMU window
+make -j2 test          # ELF verification, Rust unit tests, headless QEMU smoke tests
+```
 
-### 🍁 نسخه ۱.۰ - Bare-Metal Boot
-- پیاده‌سازی هدر **Multiboot** و راه‌انداز اولیه اسمبلی (`boot.asm`).
-- سوئیچ موفق به حالت ۳۲ بیتی (Protected Mode).
-- توسعه درایور متنی VGA در آدرس `0xB8000`.
-- ساخت اسکریپت لینک‌کننده (`linker.ld`) و اتوماسیون کامپایل (`Makefile`).
+Use `make clean` for a fresh build. The headless tests do not need a display, KVM, or root. If using a rustup-managed compiler instead of Ubuntu’s compiler and i386 library package, install its matching target with `rustup target add i686-unknown-linux-gnu`; do not mix the two toolchains. On a Windows host, the ISO runs directly in a VM; build inside an x86-64 Ubuntu VM or a suitable Ubuntu WSL2 environment.
 
----
+## Boot in VMware Workstation or Player — local check required
 
-## 🛠️ ساختار پوشه‌بندی پروژه
+1. Extract the ZIP to a local folder. Create a new VM and choose **I will install the operating system later**. Choose **Other → Other (32-bit)** when offered. Use one vCPU and **128 MB** RAM. A hard disk is not needed; if the wizard insists on one, an empty virtual disk suffices and PaizOS will not use it.
+2. In **VM → Settings → Options → Advanced**, set **Firmware type: BIOS**, not UEFI. Leave Secure Boot off if shown. In **Hardware → Display**, use the default virtual display and disable **Accelerate 3D graphics** for this check.
+3. In **VM → Settings → Hardware → CD/DVD**, select **Use ISO image file** and choose `artifacts/paizos.iso` (or `build/paizos.iso` after building). Turn on **Connect at power on**. Power on; if it does not see the ISO, enter the BIOS boot menu and select the CD-ROM ahead of the hard disk.
+4. Click inside the VM for input focus. Use **F1**, **F2** and **F3** even if mouse integration is unavailable. Follow the [local verification checklist](docs/VERIFICATION.md) before assuming input and video are fully supported. Optionally add a virtual **Serial Port → Output to file** to collect the COM1 diagnostics.
+
+QEMU boot was checked with both its `std` VGA and its `vmware` VGA emulation. VMware Workstation/Player itself, UEFI, and physical hardware were **not** tested. GRUB needs a direct-color 24-bit or 32-bit framebuffer of at least 800×600 reachable below 4 GiB; the UI prefers 800×600 and centers itself in a larger supported mode.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| F1 / F2 | Open File Explorer / Task Manager |
+| F3 | Switch English and Persian without leaving the current view |
+| Home | Return to the desktop |
+| Tab, then Enter | Select and launch an app on the desktop |
+| Up / Down, Enter | Select a row and open it in File Explorer |
+| Up / Down, Page Up / Page Down | Scroll by a line or page in a text preview; Page Up/Down also jumps by rows in a folder |
+| Escape / Backspace | Return from preview or go to parent folder; close at the volume root or in Task Manager |
+| Left click | Use app cards, dock, language control, window buttons, and file rows |
+
+## Project layout
 
 ```text
 PaizOS/
+├── README.md / README.fa.md / CHANGELOG.md
+├── LICENSE / THIRD-PARTY-NOTICES.md / Makefile
+├── artifacts/                # Prebuilt ISO, ELF, checksums and GRUB notices
+├── assets/
+│   ├── fonts/                # Vazirmatn and SIL OFL
+│   ├── ramdisk/              # Folder manifest + English/Persian source files
+│   └── ui.json               # English/Persian UI strings
+├── docs/                     # Verification, developer notes, QEMU evidence
+├── generated/                # Linked text masks, VFS data and indexing tables
+├── rust/                     # Dependency-free no_std worker scheduler
 ├── src/
-│   ├── arch/x86/       # کدهای وابسته به معماری (boot.asm, linker.ld)
-│   ├── drivers/        # درایورهای سخت‌افزاری (keyboard, rtc, vga, vbe)
-│   ├── fs/             # سیستم فایل مجازی (vfs.c)
-│   ├── include/        # فایل‌های هدر (.h)
-│   └── kernel/         # هسته اصلی (paging, security, task, slab, syscall, shell, kernel)
-├── build/              # فایل‌های کامپایل شده (.o, paizos.bin)
-├── Makefile            # اتوماسیون کامپایل
-├── LICENSE             # پروانه متن‌باز Apache 2.0
-└── README.md           # مستندات اصلی پروژه
+│   ├── arch/x86/             # NASM entry, GDT/IDT, PIC/PIT, linker script
+│   ├── drivers/              # Validated framebuffer and PS/2 input
+│   ├── kernel/               # Boot data, event loop, diagnostics, panic handling
+│   ├── fs/                   # Bounded read-only VFS
+│   ├── include/              # C types and interfaces
+│   ├── ui/                   # Cached wallpaper, glass compositor, desktop
+│   └── apps/                 # Only File Explorer and Task Manager
+├── tests/                    # Headless QMP smoke test
+└── tools/                    # GRUB template and bilingual asset generator
+```
+
+See [developer notes](docs/DEVELOPMENT.md) for the boot model, keyboard support, glyph pipeline, and platform limits. PaizOS source is MIT licensed; the included font and GRUB boot code use separate licenses.
